@@ -5,7 +5,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:var(--size,17px)/1.55 v
 main{flex:1;background:var(--main,none)}
 .band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
 .in{max-width:1180px;margin:auto}
-header{background:var(--hero);color:var(--heroink);padding:18px max(5vw,18px)}
+header{margin-bottom:-1px;background:var(--hero);color:var(--heroink);padding:18px max(5vw,18px)}
 header .in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .name{font:var(--w) 22px/1.1 var(--title)}
 h1,h2,h3{font-family:var(--title);font-weight:var(--w);line-height:1.08;margin:0;text-wrap:balance}
