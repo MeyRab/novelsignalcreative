@@ -1,0 +1,61 @@
+/* Shared layout. Each page sets its own colours and fonts in its <style>. */
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--size,17px)/1.55 var(--text);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;background:var(--main,none)}
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+header{background:var(--hero);color:var(--heroink);padding:18px max(5vw,18px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.name{font:var(--w) 22px/1.1 var(--title)}
+h1,h2,h3{font-family:var(--title);font-weight:var(--w);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,54px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:var(--r,8px);background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{background:var(--hero);color:var(--heroink)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(20px,3vw,44px) max(5vw,18px) clamp(36px,5vw,64px);max-width:calc(1180px + 10vw)}
+.hero p{margin:18px 0 26px;font-size:1.12em}
+.hero svg{display:block;width:100%;height:auto;border-radius:var(--r,8px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.videos{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 24px}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:var(--r,8px);background:var(--c,var(--hero)) center/cover;overflow:hidden;cursor:pointer}
+.play::after{display:none}
+.videos[hidden]{display:none}
+.soon{margin-top:28px;padding:clamp(28px,5vw,56px);background:var(--soft);border-radius:var(--r,8px)}
+.soon h3{font-size:clamp(22px,2.6vw,30px)}
+.soon p{margin-top:10px}
+.thumb::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff;clip-path:path(evenodd,"M29 0a29 29 0 1 0 .01 0zM23 17l20 12-20 12z")}
+.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
+.videos h3{margin-top:14px}
+.note{margin-top:10px;opacity:.8;font-size:.94em}
+.alt{background:var(--soft)}
+.topics{margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 40px}
+.topics p{margin-top:8px}
+.end{background:var(--hero);color:var(--heroink)}
+.end .in{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+footer{padding:24px max(5vw,18px);font-size:15px;background:var(--foot);color:#fff}
+@media(max-width:720px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+/* Moving parts of the illustrations */
+.m-tag{transform-origin:474px 130px;animation:swing 3.2s ease-in-out infinite alternate}
+.m-boat{transform-origin:368px 380px;animation:rock 3.6s ease-in-out infinite alternate}
+.m-drift{animation:drift 14s ease-in-out infinite alternate}
+.m-wave{animation:drift 4s ease-in-out infinite alternate}
+.m-sun{animation:rise 7s ease-in-out infinite alternate}
+.m-tree{transform-origin:548px 330px;animation:lean 4.4s ease-in-out infinite alternate}
+.m-sign{transform-origin:322px 300px;animation:lean 3.4s ease-in-out infinite alternate-reverse}
+.m-dots circle{animation:blink 2.5s infinite}
+.m-dots circle:nth-child(2){animation-delay:.2s}.m-dots circle:nth-child(3){animation-delay:.4s}.m-dots circle:nth-child(4){animation-delay:.6s}.m-dots circle:nth-child(5){animation-delay:.8s}
+@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes rock{from{transform:rotate(-4deg) translateY(4px)}to{transform:rotate(4deg) translateY(-5px)}}
+@keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(22px)}}
+@keyframes rise{from{transform:translateY(26px)}to{transform:translateY(-22px)}}
+@keyframes lean{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes blink{0%,60%,100%{opacity:1}30%{opacity:.25}}
+.still [class^=m-],.still .m-dots circle,.still .run{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[class^=m-],.m-dots circle{animation:none}}
