@@ -1,6 +1,7 @@
 """Refresh each page's videos.json from its YouTube channel's public feed."""
 import json
 import pathlib
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -11,6 +12,17 @@ CHANNELS = {
 }
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
+
+
+def read(url, tries=4):
+    """YouTube's feeds fail now and then, so try a few times."""
+    for left in range(tries - 1, -1, -1):
+        try:
+            return urllib.request.urlopen(url, timeout=30).read()
+        except Exception:
+            if not left:
+                raise
+            time.sleep(10)
 
 
 def parse(xml):
@@ -31,7 +43,7 @@ def main():
         path = SITE / page / "videos.json"
         try:
             url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + channel
-            new = parse(urllib.request.urlopen(url, timeout=30).read())
+            new = parse(read(url))
         except Exception as err:  # keep the current list if YouTube doesn't answer
             print(f"::warning::{page}: feed not read ({err})")
             continue
