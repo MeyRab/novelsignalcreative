@@ -15,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact: site-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/update_videos.py
@@ -39,4 +41,4 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v4
         with:
-          artifact_name: site-${{ github.run_attempt }}
+          artifact_name: ${{ needs.build.outputs.artifact }}
